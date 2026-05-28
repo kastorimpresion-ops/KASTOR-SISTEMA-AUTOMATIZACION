@@ -930,7 +930,7 @@
           </div>
           <div class="form-group" style="margin-bottom:16px">
             <label>URL del sistema (para enlaces en correos)</label>
-            <input id="aj-url" placeholder="https://kastor-gestion-impresion.netlify.app">
+            <input id="aj-url" placeholder="https://kastorimpresion-ops.github.io/KASTOR-SISTEMA-AUTOMATIZACION">
           </div>
           <button class="btn btn-primary" onclick="guardarAjustes()"><i class="ti ti-device-floppy"></i> Guardar ajustes</button>
         </div>
@@ -3234,7 +3234,7 @@ function enviarCorreo(asunto, emoji, mensaje){
 function formatearMensajeOrden(ord, tipo){
   const lam = ord.laminado ? 'Si - '+ord.matLaminado : 'No';
   const aj = getAjustes();
-  const baseUrl = (aj.url||'https://kastor-gestion-impresion.netlify.app').replace(/\/$/, '');
+  const baseUrl = (aj.url||'https://kastorimpresion-ops.github.io/KASTOR-SISTEMA-AUTOMATIZACION').replace(/\/$/, '');
   const url = baseUrl + '/?orden='+ord.id;
   if(tipo==='nueva'){
     return 'NUEVA ORDEN DE PRODUCCION\n\n'
@@ -4332,7 +4332,7 @@ function cargarAjustes(){
   const e  = document.getElementById('aj-empresa');  if(e) e.value = aj.empresa||'Kastor Mobiliario';
   const sb = document.getElementById('aj-stockbajo'); if(sb) sb.value = aj.stockBajo||30;
   const sc = document.getElementById('aj-stockcrit'); if(sc) sc.value = aj.stockCrit||10;
-  const u  = document.getElementById('aj-url');       if(u) u.value = aj.url||'https://kastor-gestion-impresion.netlify.app';
+  const u  = document.getElementById('aj-url');       if(u) u.value = aj.url||'https://kastorimpresion-ops.github.io/KASTOR-SISTEMA-AUTOMATIZACION';
   renderAjEstado();
 }
 function guardarAjustes(){
@@ -4340,7 +4340,7 @@ function guardarAjustes(){
     empresa:   document.getElementById('aj-empresa').value.trim()||'Kastor Mobiliario',
     stockBajo: parseInt(document.getElementById('aj-stockbajo').value)||30,
     stockCrit: parseInt(document.getElementById('aj-stockcrit').value)||10,
-    url:       document.getElementById('aj-url').value.trim()||'https://kastor-gestion-impresion.netlify.app'
+    url:       document.getElementById('aj-url').value.trim()||'https://kastorimpresion-ops.github.io/KASTOR-SISTEMA-AUTOMATIZACION'
   };
   localStorage.setItem('kastor_ajustes', JSON.stringify(aj));
   log('Ajustes guardados');
